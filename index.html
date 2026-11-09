@@ -8,7 +8,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 <link href="style.css" rel="stylesheet">
-</head>
+</head> 
 <body data-bs-spy="scroll" data-bs-target="#nav" data-bs-offset="90">
 
 <!-- HEADER -->
@@ -25,7 +25,7 @@
     <ul class="navbar-nav ms-auto">
      <li class="nav-item"><a class="nav-link" href="#home">मुख्यपृष्ठ</a></li>
      <li class="nav-item"><a class="nav-link" href="#about">स्पर्धेबद्दल</a></li>
-     <li class="nav-item"><a class="nav-link" href="#register">नोंदणी</a></li>
+     <li class="nav-item"><a class="nav-link registration-closed-trigger" href="#register" aria-haspopup="dialog">नोंदणी</a></li>
      <li class="nav-item"><a class="nav-link" href="#rules">नियम</a></li>
      <li class="nav-item" id="navGallery" hidden><a class="nav-link" href="#gallery">गॅलरी</a></li>
      <li class="nav-item"><a class="nav-link" href="#contact">संपर्क</a></li>
@@ -47,7 +47,7 @@
   <h1>गडकोट स्पर्धा २०२६</h1>
   <p class="hero-text">आपल्या महाराष्ट्राच्या गडकोटांचा इतिहास, संस्कृती आणि वारसा जपूया!</p>
   <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
-   <a href="#register" class="btn btn-gold btn-lg">स्पर्धेसाठी नोंदणी करा</a>
+   <a href="#register" class="btn btn-gold btn-lg registration-closed-trigger" aria-haspopup="dialog">स्पर्धेसाठी नोंदणी करा</a>
    <a href="#rules" class="btn btn-outline-light btn-lg">नियम वाचा</a>
   </div>
  </div>
@@ -67,49 +67,21 @@
   <!-- COMPETITION INFO (DUMMY - EDIT LATER) -->
   <div class="row g-4 mt-4">
    <div class="col-md-6 col-lg-3 reveal"><div class="info"><h4>स्पर्धेचे स्वरूप</h4><p>गडकोट भेट व माहिती सादरीकरण <span class="dummy">(नमुना)</span></p></div></div>
-   <div class="col-md-6 col-lg-3 reveal"><div class="info"><h4>नोंदणी प्रक्रिया</h4><p>ऑनलाइन नोंदणी आवश्यक</p></div></div>
-   <div class="col-md-6 col-lg-3 reveal"><div class="info"><h4>स्पर्धेची तारीख</h4><!-- EVENT DATE --><p>दिवाळी २०२६<br><small>अंतिम तारीख लवकरच जाहीर करण्यात येईल.</small></p></div></div>
-   <div class="col-md-6 col-lg-3 reveal"><div class="info"><h4>निकाल व पारितोषिक</h4><p>लवकरच जाहीर होईल <span class="dummy">(नमुना)</span></p></div></div>
+   <div class="col-md-6 col-lg-3 reveal"><div class="info"><h4>नोंदणी प्रक्रिया</h4><p>नोंदणी प्रक्रिया बंद झाली आहे</p></div></div>
+   <div class="col-md-6 col-lg-3 reveal"><div class="info"><h4>स्पर्धेची तारीख</h4><!-- EVENT DATE --><p>दिवाळी २०२६<br><small>अंतिम तारीख - ८ नोव्हेंबर २०२६ (रविवार)</small></p></div></div>
+   <div class="col-md-6 col-lg-3 reveal"><div class="info"><h4>निकाल व पारितोषिक</h4><p>दि. १४ नोव्हेंबर २०२६ रोजी, दुपारी ०२:०० ते ०४:०० वाजेपर्यंत.</p></div></div>
   </div>
  </div>
 </section>
 
 <!-- REGISTRATION -->
 <section id="register" class="section section-alt">
- <div class="container">
+  <div class="container">
   <h2 class="section-title reveal">स्पर्धक नोंदणी</h2>
-  <p class="lead-text reveal">गडकोट स्पर्धेत सहभागी होण्यासाठी खालील माहिती भरा.</p>
-  <form id="regForm" class="form-card mx-auto reveal" novalidate>
-   <fieldset class="mb-3">
-    <legend class="form-label">नोंदणी प्रकार <span class="req">*</span></legend>
-    <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="type" id="t1" value="ग्रुप" checked><label class="form-check-label" for="t1">ग्रुप</label></div>
-    <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="type" id="t2" value="वैयक्तिक"><label class="form-check-label" for="t2">वैयक्तिक</label></div>
-   </fieldset>
-   <div class="row g-3">
-    <div class="col-12"><label class="form-label" for="name">ग्रुपचे नाव / वैयक्तिक नाव <span class="req">*</span></label>
-     <input class="form-control" id="name" name="name" type="text" required aria-describedby="e-name"><div class="err" id="e-name" role="alert"></div></div>
-    <div class="col-12"><label class="form-label" for="area">Select Your Area <span class="req">*</span></label>
-     <select class="form-select" id="area" name="area" required aria-describedby="e-area"><option value="" selected disabled>Select Your Area</option><option value="Andheri East">Andheri East</option><option value="Andheri West">Andheri West</option><option value="Borivali East">Borivali East</option><option value="Borivali West">Borivali West</option><option value="Dahisar East">Dahisar East</option><option value="Dahisar West">Dahisar West</option><option value="Goregaon East">Goregaon East</option><option value="Goregaon West">Goregaon West</option><option value="Jogeshwari East">Jogeshwari East</option><option value="Jogeshwari West">Jogeshwari West</option><option value="Kandivali East">Kandivali East</option><option value="Kandivali West">Kandivali West</option><option value="Malad East">Malad East</option><option value="Malad West">Malad West</option></select><div class="err" id="e-area" role="alert"></div></div>
-    <div class="col-12"><label class="form-label" for="address">पत्ता <span class="req">*</span></label>
-     <textarea class="form-control" id="address" name="address" rows="3" required aria-describedby="e-address"></textarea><div class="err" id="e-address" role="alert"></div></div>
-    <div class="col-md-6"><label class="form-label" for="fort">दुर्गाचे नाव <span class="req">*</span></label>
-     <input class="form-control" id="fort" name="fort" type="text" required aria-describedby="e-fort"><div class="err" id="e-fort" role="alert"></div></div>
-    <div class="col-md-6"><label class="form-label" for="fortType">दुर्गाचा प्रकार</label>
-     <select class="form-select" id="fortType" name="fortType"><option>गिरिदुर्ग</option><option>जलदुर्ग</option><option>भुईकोट</option><option>वनदुर्ग</option><option>इतर</option></select></div>
-    <div class="col-md-6"><label class="form-label" for="phone">संपर्क क्रमांक <span class="req">*</span></label>
-     <input class="form-control" id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" required aria-describedby="e-phone"><div class="err" id="e-phone" role="alert"></div></div>
-    <div class="col-md-6"><label class="form-label" for="phone2">पर्यायी संपर्क क्रमांक</label>
-     <input class="form-control" id="phone2" name="phone2" type="tel" inputmode="numeric" maxlength="10" aria-describedby="e-phone2"><div class="err" id="e-phone2" role="alert"></div></div>
-    <div class="col-12"><div class="form-check">
-     <input class="form-check-input" type="checkbox" id="rules-ok" aria-describedby="e-rules"><label class="form-check-label" for="rules-ok">मी स्पर्धेचे सर्व नियम व अटी वाचल्या असून त्या मला मान्य आहेत. <span class="req">*</span></label></div>
-     <div class="err" id="e-rules" role="alert"></div></div>
+   <div class="form-card mx-auto reveal text-center" role="status">
+    <h3 class="mb-3">नोंदणी प्रक्रिया बंद झाली आहे!</h3>
+    <p class="mb-0">गडकोट स्पर्धेसाठीची नोंदणी प्रक्रिया आता पूर्णपणे बंद करण्यात आली आहे. सहकार्याबद्दल सर्व सहभागींचे मनःपूर्वक आभार!</p>
    </div>
-   <div class="alert alert-danger d-none mt-4 mb-0" id="submitError" role="alert">नोंदणी करताना काहीतरी समस्या आली. कृपया पुन्हा प्रयत्न करा.</div>
-   <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
-    <button type="submit" class="btn btn-brand btn-lg" id="submitBtn"><span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span> <span class="lbl">नोंदणी करा</span></button>
-    <button type="reset" class="btn btn-outline-secondary btn-lg" id="resetBtn">फॉर्म साफ करा</button>
-   </div>
-  </form>
  </div>
 </section>
 
@@ -145,8 +117,8 @@
    <li class="rule-card reveal">
     <span class="rule-num" aria-hidden="true">०३</span>
     <div class="rule-body">
-     <h3>नावनोंदणी आवश्यक</h3>
-     <p>स्पर्धेत सहभागी होण्यासाठी प्रथम आपली नावनोंदणी करणे आवश्यक आहे.</p>
+     <h3>नोंदणी प्रक्रिया बंद</h3>
+     <p>गडकोट स्पर्धेसाठीची नोंदणी प्रक्रिया आता पूर्णपणे बंद करण्यात आली आहे.</p>
     </div>
    </li>
 
@@ -215,13 +187,22 @@
  <button type="button" class="gal-btn gal-next" id="galNext" aria-label="पुढील फोटो"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
 </div>
 
-<!-- SUCCESS MODAL -->
-<div class="modal fade" id="okModal" tabindex="-1" aria-labelledby="okTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content text-center p-4">
- <i class="bi bi-check-circle-fill ok-icon"></i><h3 id="okTitle">नोंदणी यशस्वी!</h3>
- <p>आपली नोंदणी यशस्वीरित्या पूर्ण झाली आहे.</p>
- <p class="reg-id">नोंदणी क्रमांक: <strong id="regId"></strong></p>
- <button class="btn btn-brand" data-bs-dismiss="modal">ठीक आहे</button>
-</div></div></div>
+<!-- REGISTRATION CLOSED MODAL -->
+<div class="modal fade" id="registrationClosedModal" tabindex="-1" aria-labelledby="registrationClosedTitle" aria-hidden="true">
+ <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-content text-center p-4">
+   <div class="modal-header border-0 justify-content-end p-0">
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="बंद करा"></button>
+   </div>
+   <div class="modal-body pt-2">
+    <i class="bi bi-info-circle-fill ok-icon" aria-hidden="true"></i>
+    <h3 id="registrationClosedTitle">नोंदणी प्रक्रिया बंद झाली आहे!</h3>
+    <p>गडकोट स्पर्धेसाठीची नोंदणी प्रक्रिया आता पूर्णपणे बंद करण्यात आली आहे. सहकार्याबद्दल सर्व सहभागींचे मनःपूर्वक आभार!</p>
+    <button type="button" class="btn btn-brand" data-bs-dismiss="modal">ठीक आहे</button>
+   </div>
+  </div>
+ </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="script.js"></script>
