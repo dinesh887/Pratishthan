@@ -48,6 +48,38 @@ h1,h2,h3,h4{font-family:'Tiro Devanagari Marathi',serif;color:var(--dark-color)}
 /* Sections */
 .section{padding:4.5rem 0}
 .section-alt{background:#fff;border-block:1px solid var(--border-color)}
+/* Winners recognition */
+.winners-section{position:relative;isolation:isolate;overflow:hidden;background:#f4ebdd url('images/winners/winners-background.jpg') center/cover no-repeat;}
+.winners-section::before,.winners-section::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(178,126,52,.2);border-radius:50%;width:72rem;height:34rem;left:50%;transform:translateX(-50%) rotate(-7deg)}
+.winners-section::before{top:-22rem;box-shadow:0 0 0 18px rgba(255,255,255,.18),0 0 0 19px rgba(178,126,52,.12)}
+.winners-section::after{bottom:-28rem;transform:translateX(-50%) rotate(5deg);width:90rem}
+.winners-heading{text-align:center;position:relative;margin:0 auto 5.4rem}
+.winners-kicker{display:inline-flex;align-items:center;gap:.45rem;color:#9b6a24;font-size:.9rem;font-weight:700;letter-spacing:.04em;margin-bottom:.35rem}
+.winners-heading h2{font-size:clamp(2rem,4vw,2.8rem);margin:.1rem 0 .35rem;color:#780c1c}
+.winners-heading h2::after{content:"";display:block;width:76px;height:2px;margin:.65rem auto;background:linear-gradient(90deg,transparent,#c49643,transparent)}
+.winners-heading p{color:#70594a;margin:0 auto 1rem;font-size:1.08rem}
+.winners-years{display:flex;justify-content:center;gap:.5rem}
+.winner-year{min-width:82px;border:1.5px solid #b7832b;border-radius:50px;background:transparent;color:#78101e;padding:.35rem 1rem;font:700 1rem 'Mukta',sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.winner-year:hover{transform:translateY(-2px)}.winner-year[aria-pressed="true"]{background:#800918;border-color:#800918;color:#ffd34f;box-shadow:0 5px 14px rgba(92,9,22,.2)}
+.winners-grid{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:center;gap:1.35rem;max-width:1050px;margin:3.5rem auto 0}
+.winner-card{--winner-accent:#b7b7b7;--winner-soft:#f0efec;position:relative;text-align:center;min-width:0;padding:4.5rem 1.5rem 1.5rem;border:1px solid color-mix(in srgb,var(--winner-accent),white 14%);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.84),var(--winner-soft));box-shadow:0 14px 34px rgba(58,17,18,.13),inset 0 0 0 4px rgba(255,255,255,.72);transition:transform .25s,box-shadow .25s}
+.winner-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(58,17,18,.18),inset 0 0 0 4px rgba(255,255,255,.72)}
+.winner-card.rank-1{--winner-accent:#d69b00;--winner-soft:#ffedb2;padding:5.1rem 1.6rem 1.75rem;transform:translateY(-.6rem);border:2px solid #e8ad00;background:linear-gradient(145deg,#fff8d7,#ffe99a);box-shadow:0 20px 42px rgba(118,78,5,.22),inset 0 0 0 4px rgba(255,255,255,.8)}
+.winners-grid.single-winner .winner-card{grid-column:2}
+.winner-card.rank-1:hover{transform:translateY(-.95rem)}
+.winner-card.rank-2{--winner-accent:#aeb6c0;--winner-soft:#e9e6df}
+.winner-card.rank-3{--winner-accent:#bf7840;--winner-soft:#f3d6b8}
+.winner-medal{position:absolute;z-index:3;top:-4.1rem;left:50%;transform:translateX(-50%);width:98px;height:130px;display:block;filter:drop-shadow(0 6px 8px rgba(58,17,18,.34));pointer-events:none}
+.winner-medal img{display:block;width:100%;height:100%;object-fit:contain}
+.winner-card.rank-1 .winner-medal{top:-4.8rem;width:118px;height:158px}
+.winner-photo{display:block;width:clamp(130px,15vw,174px);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto 1rem;border:6px solid var(--winner-accent);padding:3px;background:#fff;box-shadow:0 7px 18px rgba(40,24,10,.22)}
+.rank-1 .winner-photo{width:clamp(152px,18vw,204px);border-width:7px}
+.winner-card h3{font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.35;margin:.25rem 0 .45rem;color:#76101d}
+.winner-place{display:flex;align-items:flex-start;justify-content:center;gap:.45rem;color:#65483b;font-size:.98rem;line-height:1.45;margin:0}
+.winner-place i{color:#a20b20;margin-top:.15rem}
+.winner-divider{display:flex;align-items:center;gap:.5rem;justify-content:center;margin:1rem auto 0;color:#b67c26;font-size:.75rem}
+.winner-divider::before,.winner-divider::after{content:"";height:1px;width:52px;background:linear-gradient(90deg,transparent,#bb832b)}.winner-divider::after{transform:scaleX(-1)}
+.winner-empty{grid-column:1/-1;text-align:center;padding:2rem;border:1px dashed #bf974e;border-radius:18px;background:rgba(255,255,255,.68);color:#72563f}
 .narrow{max-width:820px}
 .section-title{text-align:center;font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:1rem}
 .section-title::after{content:"";display:block;width:90px;height:5px;border-radius:5px;margin:.6rem auto 0;background:linear-gradient(90deg,var(--primary-color),var(--secondary-color))}
@@ -83,6 +115,7 @@ h1,h2,h3,h4{font-family:'Tiro Devanagari Marathi',serif;color:var(--dark-color)}
 /* Footer */
 .site-footer{background:var(--dark-color);color:#f3e6cf;padding:3rem 0 1.5rem;border-top:6px solid var(--secondary-color)}
 .site-footer h2{color:var(--secondary-color)}
+.site-footer a[href^="mailto:"]{color:#f3e6cf;text-decoration:underline;text-decoration-color:rgba(246,180,0,.7);text-underline-offset:3px;overflow-wrap:anywhere}
 .social a{color:#fff;font-size:1.4rem;margin:0 .5rem}
 .social a:hover{color:var(--secondary-color)}
 .admin-link{color:#b9a27a;text-decoration:none;font-size:.8rem}
@@ -140,6 +173,22 @@ h1,h2,h3,h4{font-family:'Tiro Devanagari Marathi',serif;color:var(--dark-color)}
   .hero-edition{font-size:1rem}
 }
 
+@media (max-width:767px){
+ .winners-section{padding:3.5rem 0}
+ .winners-heading{margin-bottom:3.1rem}
+ .winners-grid{grid-template-columns:minmax(0,1fr);gap:3.2rem;max-width:440px;margin-top:2.5rem}
+ .winners-grid.single-winner .winner-card{grid-column:1}
+ .winner-card,.winner-card.rank-1{padding:4.1rem 1.25rem 1.35rem;transform:none}
+ .winner-card.rank-1{order:0;padding-top:4.5rem}
+ .winner-card.rank-1:hover{transform:translateY(-3px)}
+ .winner-card.rank-2{order:1}.winner-card.rank-3{order:2}
+ .winner-photo{width:158px}.rank-1 .winner-photo{width:180px}
+}
+@media (min-width:768px) and (max-width:991px){
+ .winners-grid{gap:.8rem}.winner-card{padding-inline:1rem}.winner-card.rank-1{padding-inline:1.1rem}
+ .winner-photo{width:clamp(118px,17vw,150px)}.rank-1 .winner-photo{width:clamp(136px,19vw,172px)}
+}
+
 /* =====================================================================
    GALLERY SECTION (मागील वर्षाचे क्षणचित्रे) — all classes start with gal-
    ===================================================================== */
@@ -147,6 +196,10 @@ h1,h2,h3,h4{font-family:'Tiro Devanagari Marathi',serif;color:var(--dark-color)}
 .gal-sub{display:flex;justify-content:center;margin:0 auto 2rem}
 .gal-sub span{display:inline-flex;align-items:center;gap:.55rem;padding:.35rem 1.3rem;border:2px solid var(--secondary-color);border-radius:50px;background:var(--light-color);color:var(--primary-color);font-family:'Tiro Devanagari Marathi',serif;font-weight:700;font-size:1.15rem}
 .gal-sub i{color:var(--accent-color);font-size:.95rem}
+.gal-years{display:flex;justify-content:center;gap:.55rem;margin:0 auto 1.2rem}
+.gal-year{min-width:82px;min-height:42px;padding:.35rem 1.1rem;border:1.5px solid #b7832b;border-radius:50px;background:rgba(255,255,255,.42);color:#78101e;font:700 1rem 'Mukta',sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.gal-year:hover{transform:translateY(-2px)}.gal-year.active{background:#800918;border-color:#800918;color:#ffd34f;box-shadow:0 5px 14px rgba(92,9,22,.17)}
+.gal-empty{text-align:center;margin:0 auto 1.5rem;padding:1rem;border:1px dashed var(--secondary-color);border-radius:14px;color:#70594a;background:rgba(255,255,255,.58)}
 
 /* Grid: mobile 2 / tablet 3 / desktop 4 */
 .gal-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}

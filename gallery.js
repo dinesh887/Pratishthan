@@ -1,11 +1,12 @@
 /* =====================================================================
    GALLERY — मागील वर्षाचे क्षणचित्रे (दिवाळी गडकोट स्पर्धा २०२५)
 
-   Photos are read from:  images/gallery/gadkot-01.jpg, gadkot-02.jpg, ...
+   2026 photos go in images/gallery/2026/; 2025 photos remain in images/gallery/.
+   Name photos gadkot-01.jpg, gadkot-02.jpg, ...
    The script checks 01, 02, 03 ... in order and stops at the first number
    that is missing, so the gallery adjusts itself to however many photos
    you upload (fewer or more than 12). If NO photo is found, the whole
-   gallery section (and its menu link) stays hidden.
+   selected year shows an empty state until photos are added.
 
    This file is independent: it does not touch script.js (registration /
    Google Apps Script code).
@@ -14,12 +15,18 @@
   'use strict';
 
   /* ---------- Settings ---------- */
-  var FOLDER  = 'images/gallery/';            // relative path (works on Vercel)
-  var PREFIX  = 'gadkot-';
+  var SEASONS = {
+    2026: { folder: 'images/gallery/2026/', prefix: 'gadkot-', caption: 'दिवाळी गडकोट स्पर्धा २०२६' },
+    2025: { folder: 'images/gallery/', prefix: 'gadkot-', caption: 'दिवाळी गडकोट स्पर्धा २०२५' }
+  };
+  var activeYear = '2026';
+  var generation = 0;
+  var FOLDER  = SEASONS[activeYear].folder;
+  var PREFIX  = SEASONS[activeYear].prefix;
   var EXTS    = ['jpg', 'jpeg', 'png', 'webp']; // .jpg first; others only as fallback
   var MAX     = 100;                          // safety limit
   var BATCH   = 12;                           // photos checked at once
-  var CAPTION = 'गडकोट स्पर्धा २०२५';
+  var CAPTION = SEASONS[activeYear].caption;
 
   var section = document.getElementById('gallery');
   var grid    = document.getElementById('galGrid');
@@ -32,6 +39,9 @@
   var btnPrev  = document.getElementById('galPrev');
   var btnNext  = document.getElementById('galNext');
   var navItem  = document.getElementById('navGallery');
+  var yearTabs = document.getElementById('galYears');
+  var seasonLabel = document.getElementById('galSeasonLabel');
+  var emptyMessage = document.getElementById('galEmpty');
 
   var photos = [];          // list of found image URLs
   var current = 0;
@@ -66,17 +76,22 @@
     return next();
   }
 
-  function discover(start) {
-    if (start > MAX) return Promise.resolve();
+  function discover(start, token) {
+    if (start > MAX) {
+      if (token === generation && !photos.length) emptyMessage.hidden = false;
+      return Promise.resolve();
+    }
     var jobs = [];
     for (var n = start; n < start + BATCH && n <= MAX; n++) jobs.push(findPhoto(n));
     return Promise.all(jobs).then(function (urls) {
+      if (token !== generation) return;
       var stopped = false;
       for (var k = 0; k < urls.length; k++) {
         if (!urls[k]) { stopped = true; break; }
         addPhoto(urls[k]);
       }
-      if (!stopped) return discover(start + BATCH);
+      if (stopped && !photos.length) emptyMessage.hidden = false;
+      if (!stopped) return discover(start + BATCH, token);
     });
   }
 
@@ -107,15 +122,12 @@
     li.appendChild(btn);
     grid.appendChild(li);
 
-    if (section.hidden) {                       // first photo found -> show section
-      section.hidden = false;
-      if (navItem) navItem.hidden = false;
-      try { bootstrap.ScrollSpy.getOrCreateInstance(document.body).refresh(); } catch (e) {}
-    }
+    emptyMessage.hidden = true;
   }
 
   /* ---------- Lightbox ---------- */
   function show(i) {
+    if (!photos.length) return;
     current = (i + photos.length) % photos.length;
     lbImg.src = photos[current];
     lbImg.alt = CAPTION + ' – फोटो ' + toMr(current + 1);
@@ -176,6 +188,42 @@
     if (Math.abs(dx) > 50) { dx < 0 ? next() : prev(); }
   }, { passive: true });
 
+  /* ---------- Year tabs ---------- */
+  function renderYearTabs() {
+    yearTabs.innerHTML = Object.keys(SEASONS).map(function (year) {
+      var selected = year === activeYear;
+      return '<button class="gal-year' + (selected ? ' active' : '') + '" type="button" role="tab" aria-selected="' + selected + '" aria-controls="galGrid" data-year="' + year + '">' + toMr(year) + '</button>';
+    }).join('');
+  }
+  function updateSeasonLabel() {
+    seasonLabel.innerHTML = '<span><i class="bi bi-flag-fill" aria-hidden="true"></i>' + CAPTION + '</span>';
+  }
+  function selectYear(year) {
+    if (!SEASONS[year]) return;
+    generation++;
+    activeYear = year;
+    FOLDER = SEASONS[year].folder;
+    PREFIX = SEASONS[year].prefix;
+    CAPTION = SEASONS[year].caption;
+    photos = [];
+    current = 0;
+    grid.innerHTML = '';
+    grid.setAttribute('aria-label', CAPTION + ' फोटो गॅलरी');
+    emptyMessage.hidden = true;
+    renderYearTabs();
+    updateSeasonLabel();
+    discover(1, generation);
+  }
+  yearTabs.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-year]');
+    if (button) selectYear(button.dataset.year);
+  });
+
   /* ---------- Go ---------- */
-  discover(1);
+  section.hidden = false;
+  if (navItem) navItem.hidden = false;
+  renderYearTabs();
+  updateSeasonLabel();
+  discover(1, generation);
+  try { bootstrap.ScrollSpy.getOrCreateInstance(document.body).refresh(); } catch (e) {}
 })();

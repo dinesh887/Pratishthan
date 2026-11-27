@@ -74,6 +74,19 @@
  </div>
 </section>
 
+<!-- WINNERS -->
+<section id="winners" class="section winners-section" aria-labelledby="winnersTitle">
+ <div class="container">
+  <header class="winners-heading">
+   <span class="winners-kicker"><i class="bi bi-stars" aria-hidden="true"></i> गौरव महाराष्ट्राच्या गडकिल्ल्यांचा</span>
+   <h2 id="winnersTitle">स्पर्धेचे मानकरी</h2>
+   <p>गड-किल्ला स्पर्धेत उत्कृष्ट कामगिरी करणाऱ्या विजेत्यांचा गौरव.</p>
+   <div class="winners-years" id="winnersYears" role="group" aria-label="विजेत्यांचे वर्ष निवडा"></div>
+  </header>
+  <div class="winners-grid" id="winnersGrid" aria-live="polite" aria-busy="false"></div>
+ </div>
+</section>
+
 <!-- REGISTRATION -->
 <section id="register" class="section section-alt">
   <div class="container">
@@ -150,12 +163,14 @@
  </div>
 </section>
 
-<!-- GALLERY (photos: images/gallery/gadkot-01.jpg, gadkot-02.jpg ...) -->
+<!-- GALLERY: 2026 photos go in images/gallery/2026/gadkot-01.jpg; 2025 photos stay in images/gallery/ -->
 <section id="gallery" class="section section-alt gallery-section" hidden aria-labelledby="galTitle">
  <div class="container">
   <h2 class="section-title reveal" id="galTitle">📸 मागील वर्षाचे क्षणचित्रे</h2>
-  <p class="gal-sub reveal"><span><i class="bi bi-flag-fill" aria-hidden="true"></i>दिवाळी गडकोट स्पर्धा २०२५</span></p>
-  <ul class="gal-grid" id="galGrid" aria-label="दिवाळी गडकोट स्पर्धा २०२५ फोटो गॅलरी"></ul>
+  <div class="gal-years reveal" id="galYears" role="tablist" aria-label="क्षणचित्रांचे वर्ष"></div>
+  <p class="gal-sub reveal" id="galSeasonLabel"><span><i class="bi bi-flag-fill" aria-hidden="true"></i>दिवाळी गडकोट स्पर्धा २०२६</span></p>
+  <p class="gal-empty" id="galEmpty" hidden>२०२६ ची छायाचित्रे लवकरच येथे पाहता येतील.</p>
+  <ul class="gal-grid" id="galGrid" aria-label="दिवाळी गडकोट स्पर्धा २०२६ फोटो गॅलरी"></ul>
  </div>
 </section>
 </main>
@@ -168,7 +183,7 @@
   <p class="foot-meta"><i class="bi bi-geo-alt-fill"></i> पत्ता : आप्पापाडा, मालाड पूर्व, मुंबई -०९७.<br><i class="bi bi-card-text"></i> नोंदणी क्र. : एफ ७४४६५(एम)</p>
   <p class="fw-semibold mb-1">गडकोट स्पर्धा २०२६</p>
   <p>महाराष्ट्राच्या इतिहासाचा आणि गडकोट वारशाचा अभिमान जपूया!</p>
-  <p><i class="bi bi-telephone"></i> +91 86929 35518 &nbsp; <i class="bi bi-envelope"></i> info@example.com</p>
+  <p><i class="bi bi-telephone"></i> +91 86929 35518 &nbsp; <i class="bi bi-envelope"></i> <a href="mailto:shivswarajyanirmitipratishthan@gmail.com">shivswarajyanirmitipratishthan@gmail.com</a></p>
   <p class="social"><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a></p>
   <small>© २०२६ शिवस्वराज्य निर्मिती प्रतिष्ठाण. सर्व हक्क राखीव.</small>
  </div>
@@ -207,5 +222,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="script.js"></script>
 <script src="gallery.js"></script>
+<script src="winners.js"></script>
 </body>
 </html>
